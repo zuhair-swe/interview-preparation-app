@@ -199,7 +199,7 @@ Planned improvements include:
 
 Software Engineering Graduate | MERN Stack Developer
 
-* GitHub: https://github.com/zuhairswe
+* GitHub: https://github.com/zuhair-swe
 * LinkedIn: https://linkedin.com/in/zuhair-swe/
 
 ## 📄 License
