@@ -1,4 +1,15 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import * as questionsApi from '../../api/questions';
+
+// Pick one question for today, based on the day of the year.
+// Everyone sees the same question on the same day, and it changes tomorrow.
+function pickTodayQuestion(list) {
+  const now = new Date();
+  const startOfYear = new Date(now.getFullYear(), 0, 0);
+  const dayNumber = Math.floor((now - startOfYear) / 86400000);
+  return list[dayNumber % list.length];
+}
 
 const FEATURES = [
   {
@@ -19,12 +30,6 @@ const FEATURES = [
     to: '/register',
     cta: 'Create account',
   },
-  {
-    title: 'AI Tutor & Coach',
-    desc: 'Get hints, fresher-friendly explanations, answer feedback, and a personalized 7-day study plan.',
-    to: '/register',
-    cta: 'Try AI features',
-  },
 ];
 
 const STEPS = [
@@ -35,6 +40,21 @@ const STEPS = [
 ];
 
 export default function Landing() {
+  const [todayQuestion, setTodayQuestion] = useState(null);
+
+  useEffect(() => {
+    questionsApi
+      .getQuestions({ limit: 100 })
+      .then(({ data }) => {
+        if (data.questions.length > 0) {
+          setTodayQuestion(pickTodayQuestion(data.questions));
+        }
+      })
+      .catch(() => {
+        // If the API is down, just hide this section
+      });
+  }, []);
+
   return (
     <div className="landing">
       <section className="hero">
@@ -65,6 +85,22 @@ export default function Landing() {
           </div>
         ))}
       </section>
+
+      {todayQuestion && (
+        <section className="section card">
+          <h2>Question of the day</h2>
+          <p>{todayQuestion.question}</p>
+          <p>
+            <span className="badge category">{todayQuestion.category}</span>{' '}
+            <span className={`badge difficulty ${todayQuestion.difficulty?.toLowerCase()}`}>
+              {todayQuestion.difficulty}
+            </span>
+          </p>
+          <Link to={`/browse/${todayQuestion._id}`} className="btn btn-primary">
+            See the answer →
+          </Link>
+        </section>
+      )}
 
       <section className="steps-section card">
         <h2>How it works</h2>

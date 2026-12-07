@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import * as usersApi from '../../api/users';
 import Spinner from '../../components/Spinner';
-import StudyPlan from '../../components/StudyPlan';
 
 export default function Dashboard() {
   const [stats, setStats] = useState(null);
@@ -25,7 +24,7 @@ export default function Dashboard() {
     <div className="page">
       <div className="page-header">
         <h1>Your Dashboard</h1>
-        <p className="subtitle">Focus on weak areas and keep your streak going</p>
+        <p className="subtitle">Focus on weak areas and track your progress</p>
       </div>
 
       <div className="stats-grid">
@@ -56,13 +55,7 @@ export default function Dashboard() {
           <h3>Practice mode</h3>
           <p>Study questions at your own pace</p>
         </Link>
-        <Link to="/app/coach" className="action-card card ai-action">
-          <h3>AI Interview Coach</h3>
-          <p>Ask questions and get instant guidance</p>
-        </Link>
       </div>
-
-      <StudyPlan />
 
       {stats.weakCategories?.length > 0 && (
         <section className="section card warn-card">

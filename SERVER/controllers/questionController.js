@@ -60,7 +60,17 @@ const updateQuestion = asyncHandler(async (req, res) => {
     throw new Error('Question not found');
   }
 
-  const updated = await Question.findByIdAndUpdate(req.params.id, req.body, {
+  // Only take the fields a question is allowed to have.
+  // (Before, the whole request body was saved, so an admin could
+  // accidentally change hidden fields like createdBy.)
+  // A field is only updated if it was actually sent.
+  const allowed = {};
+  if (req.body.question !== undefined) allowed.question = req.body.question;
+  if (req.body.answer !== undefined) allowed.answer = req.body.answer;
+  if (req.body.category !== undefined) allowed.category = req.body.category;
+  if (req.body.difficulty !== undefined) allowed.difficulty = req.body.difficulty;
+  if (req.body.tags !== undefined) allowed.tags = req.body.tags;
+  const updated = await Question.findByIdAndUpdate(req.params.id, allowed, {
     new: true,
     runValidators: true,
   });

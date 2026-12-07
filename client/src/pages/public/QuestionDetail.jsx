@@ -4,7 +4,6 @@ import * as questionsApi from '../../api/questions';
 import { useAuth } from '../../context/AuthContext';
 import * as usersApi from '../../api/users';
 import Spinner from '../../components/Spinner';
-import AiAssist from '../../components/AiAssist';
 
 export default function QuestionDetail() {
   const { id } = useParams();
@@ -77,10 +76,6 @@ export default function QuestionDetail() {
           </div>
         )}
       </div>
-      {user?.role === 'user' && (
-        <AiAssist questionId={id} questionText={question.question} />
-      )}
-
       {canInteract && (
         <div className="detail-actions">
           <button

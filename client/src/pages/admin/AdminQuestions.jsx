@@ -10,6 +10,8 @@ export default function AdminQuestions() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+  const [search, setSearch] = useState('');
+  const [filterCategory, setFilterCategory] = useState('All');
 
   const load = () => {
     setLoading(true);
@@ -55,6 +57,13 @@ export default function AdminQuestions() {
 
   const categoryOptions = CATEGORIES.filter((c) => c !== 'All');
   const difficultyOptions = DIFFICULTIES.filter((d) => d !== 'All');
+
+  // Show only the questions that match the search box and category filter
+  const filteredQuestions = questions.filter((q) => {
+    const matchesSearch = q.question.toLowerCase().includes(search.toLowerCase());
+    const matchesCategory = filterCategory === 'All' || q.category === filterCategory;
+    return matchesSearch && matchesCategory;
+  });
 
   return (
     <div className="page">
@@ -142,12 +151,35 @@ export default function AdminQuestions() {
       </form>
 
       <section className="section">
-        <h2>All questions ({questions.length})</h2>
+        <h2>All questions ({filteredQuestions.length})</h2>
+        <div className="form-row">
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="input"
+            placeholder="Search questions..."
+          />
+          <select
+            value={filterCategory}
+            onChange={(e) => setFilterCategory(e.target.value)}
+            className="select"
+          >
+            {CATEGORIES.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+        </div>
+        {filteredQuestions.length === 0 && !loading && (
+          <p className="empty">No questions match this search.</p>
+        )}
         {loading ? (
           <Spinner />
         ) : (
           <ul className="admin-list">
-            {questions.map((q) => (
+            {filteredQuestions.map((q) => (
               <li key={q._id} className="admin-list-item card">
                 <div>
                   <span className="badge category">{q.category}</span>
