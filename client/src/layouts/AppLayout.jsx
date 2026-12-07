@@ -18,6 +18,7 @@ export default function AppLayout() {
           <NavLink to="/app/quiz">Mock Quiz</NavLink>
           <NavLink to="/app/favorites">Favorites</NavLink>
           <NavLink to="/app/history">Quiz History</NavLink>
+          <NavLink to="/app/coach">AI Coach</NavLink>
         </nav>
         <div className="header-auth">
           <span className="user-badge">{user?.name}</span>

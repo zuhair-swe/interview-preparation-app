@@ -19,6 +19,12 @@ const FEATURES = [
     to: '/register',
     cta: 'Create account',
   },
+  {
+    title: 'AI Tutor & Coach',
+    desc: 'Get hints, fresher-friendly explanations, answer feedback, and a personalized 7-day study plan.',
+    to: '/register',
+    cta: 'Try AI features',
+  },
 ];
 
 const STEPS = [

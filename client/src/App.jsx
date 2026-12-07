@@ -17,6 +17,7 @@ import QuizSession from './pages/app/QuizSession';
 import QuizResults from './pages/app/QuizResults';
 import Favorites from './pages/app/Favorites';
 import QuizHistory from './pages/app/QuizHistory';
+import AiCoach from './pages/app/AiCoach';
 import AdminOverview from './pages/admin/AdminOverview';
 import AdminQuestions from './pages/admin/AdminQuestions';
 import AdminUsers from './pages/admin/AdminUsers';
@@ -50,6 +51,7 @@ export default function App() {
             <Route path="quiz/results/:attemptId" element={<QuizResults />} />
             <Route path="favorites" element={<Favorites />} />
             <Route path="history" element={<QuizHistory />} />
+            <Route path="coach" element={<AiCoach />} />
           </Route>
 
           <Route

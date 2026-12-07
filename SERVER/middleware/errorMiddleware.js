@@ -10,7 +10,7 @@ const notFound = (req, res, next) => {
 // Global error handler — catches all errors thrown via next(error) or asyncHandler
 const errorHandler = (err, req, res, next) => {
   // Sometimes Express attaches a 200 status even for errors — fix that
-  const statusCode = res.statusCode === 200 ? 500 : res.statusCode;
+  const statusCode = err.statusCode || (res.statusCode === 200 ? 500 : res.statusCode);
 
   res.status(statusCode).json({
     success: false,

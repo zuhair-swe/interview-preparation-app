@@ -48,15 +48,11 @@ const toggleComplete = asyncHandler(async (req, res) => {
   });
 });
 
-const getStats = asyncHandler(async (req, res) => {
-  const userData = await loadUserWithQuestions(req.user._id);
-  if (!userData) {
-    res.status(404);
-    throw new Error('User not found');
-  }
+async function computeUserStats(userId) {
+  const userData = await loadUserWithQuestions(userId);
+  if (!userData) return null;
 
   const { favorites, completedQuestions } = userData;
-
   const totalQuestions = await Question.countDocuments();
   const completedCount = completedQuestions.length;
   const completionRate =
@@ -84,7 +80,7 @@ const getStats = asyncHandler(async (req, res) => {
   }));
 
   const quizHistory = await QuizAttempt.find({
-    user: req.user._id,
+    user: userId,
     status: 'completed',
   })
     .sort({ completedAt: -1 })
@@ -103,11 +99,11 @@ const getStats = asyncHandler(async (req, res) => {
     .map((c) => c.category);
 
   const totalQuizzes = await QuizAttempt.countDocuments({
-    user: req.user._id,
+    user: userId,
     status: 'completed',
   });
 
-  res.json({
+  return {
     favorites,
     completionRate,
     completedCount,
@@ -118,7 +114,16 @@ const getStats = asyncHandler(async (req, res) => {
     avgQuizScore,
     weakCategories,
     totalQuizzes,
-  });
+  };
+}
+
+const getStats = asyncHandler(async (req, res) => {
+  const stats = await computeUserStats(req.user._id);
+  if (!stats) {
+    res.status(404);
+    throw new Error('User not found');
+  }
+  res.json(stats);
 });
 
-module.exports = { toggleFavorite, toggleComplete, getStats };
+module.exports = { toggleFavorite, toggleComplete, getStats, computeUserStats };
