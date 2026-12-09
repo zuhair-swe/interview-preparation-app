@@ -44,7 +44,7 @@ export default function Landing() {
 
   useEffect(() => {
     questionsApi
-      .getQuestions({ limit: 100 })
+      .getQuestions({ limit: 300 })
       .then(({ data }) => {
         if (data.questions.length > 0) {
           setTodayQuestion(pickTodayQuestion(data.questions));

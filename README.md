@@ -4,7 +4,6 @@ A full-stack **MERN (MongoDB, Express.js, React.js, Node.js)** web app that help
 students and fresh graduates prepare for technical interviews — a question bank
 with answers, timed mock quizzes with self-rating, and progress tracking.
 
-**Live demo:** coming soon (deploy steps are at the bottom of this file).
 
 ## Features
 
@@ -17,6 +16,7 @@ with answers, timed mock quizzes with self-rating, and progress tracking.
 - **Dashboard** — completion %, average quiz score, progress by category,
   weak categories, recent quizzes
 - **Quiz history & favourites**
+- **Question of the Day**
 - **Admin panel** — add, edit and delete questions; manage users and roles
 - **Auth** — register/login with JWT, passwords hashed with bcryptjs,
   admin-only routes protected on the server
@@ -46,23 +46,19 @@ intrview-preparation-app/
 │   ├── middleware/    # auth + error handling
 │   ├── models/        # Question, User, QuizAttempt
 │   ├── routes/
-│   ├── questions-seed-data.js   # 20 seed questions (JavaScript + React)
+│   ├── questions-seed-data.js   # 300 seed questions (JavaScript + React)
 │   ├── seed.js        # seed questions + create the first admin
 │   └── package.json
 └── README.md
 ```
-
-> The repo name is spelled `intrview-preparation-app` (a typo from the start).
-> It will be renamed to `interview-preparation-app` on GitHub — old links
-> still work because GitHub redirects them.
 
 ## Setup
 
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/zuhair-swe/intrview-preparation-app.git
-cd intrview-preparation-app
+git clone https://github.com/zuhair-swe/interview-preparation-app.git
+cd interview-preparation-app
 ```
 
 ### 2. Backend
@@ -88,7 +84,6 @@ cp .env.example .env
 | `FRONTEND_URL` | Frontend address (`http://localhost:5173` locally) |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | First admin account, created by the seed script |
 
-> Never commit your real `.env` file. It is already in `.gitignore`.
 
 ### 3. Seed the database (once)
 
@@ -96,7 +91,7 @@ cp .env.example .env
 npm run seed
 ```
 
-This adds 20 questions (10 JavaScript + 10 React) and creates the admin user
+This adds 300 questions and creates the admin user
 from `ADMIN_EMAIL` / `ADMIN_PASSWORD`. Running it again deletes all questions
 and adds them fresh, so only run it again if you want a clean start.
 
@@ -135,7 +130,7 @@ The frontend talks to the backend through `VITE_API_URL` in `client/.env`
 
 ## Deploy
 
-**Backend — Render (free plan):**
+**Backend — Render:**
 
 1. Render → New Web Service → this repo → Root Directory `SERVER`
    → Build `npm install` → Start `npm start`.
@@ -152,8 +147,7 @@ The frontend talks to the backend through `VITE_API_URL` in `client/.env`
 
 ## Ideas for later
 
-- More seed questions (Batch 2: Node.js, HTML/CSS, Databases, DSA,
-  TypeScript, System Design, General — 33 more, total 53)
+- More seed questions 
 - Code blocks inside answers (```js ... ```)
 - Resume an unfinished quiz
 - "Missed questions" revision list
